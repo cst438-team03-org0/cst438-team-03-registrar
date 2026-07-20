@@ -53,9 +53,13 @@ public class StudentController {
     }
 
     // return transcript for student
+        // added RequestParam to allow student to filter search
     @GetMapping("/transcripts")
     @PreAuthorize("hasAuthority('SCOPE_ROLE_STUDENT')")
-    public List<EnrollmentDTO> getTranscript(Principal principal) {
+    public List<EnrollmentDTO> getTranscript(
+        @RequestParam(value = "year", required = false) Integer year,
+        @RequestParam(value = "semester", required = false) String semester,
+        Principal principal) {
 
         /* use the EnrollmentController findEnrollmentsByStudentIdOrderByTermId method to retrieve the enrollments given the id of the logged in student.
          */
@@ -70,6 +74,8 @@ public class StudentController {
 
         // Return a list of EnrollmentDTO.
         return enrollments.stream()
+            .filter(e -> year == null || e.getSection().getTerm().getYear() == year)
+            .filter(e -> semester == null || e.getSection().getTerm().getSemester().equalsIgnoreCase(semester))
             .map(StudentController::toDTO)
             .collect(Collectors.toList());
     }
