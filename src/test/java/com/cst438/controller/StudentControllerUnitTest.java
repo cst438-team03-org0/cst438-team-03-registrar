@@ -3,7 +3,6 @@ package com.cst438.controller;
 import com.cst438.domain.*;
 import com.cst438.dto.EnrollmentDTO;
 import com.cst438.dto.LoginDTO;
-import org.checkerframework.checker.units.qual.A;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -12,12 +11,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.web.reactive.server.EntityExchangeResult;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
-import javax.swing.text.html.parser.Entity;
 import java.util.*;
 import java.util.Random;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 // getSchedule & getTranscript Testing
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -52,7 +49,9 @@ public class StudentControllerUnitTest {
         userRepository.save(student);
 
         // enroll student
-        Section section = sectionRepository.findById(1).orElseThrow();
+        List<Section> sections = sectionRepository.findByLikeCourseIdAndYearAndSemester("cst489", 2026, "Fall");
+        assertFalse(sections.isEmpty(), "Expected at least one section for cst489, 2026 Fall");
+        Section section = sections.get(0);
         Enrollment enrollment = new Enrollment();
         enrollment.setSection(section);
         enrollment.setStudent(student);
@@ -108,8 +107,10 @@ public class StudentControllerUnitTest {
         student.setPassword(passwordEncoder.encode(password));
         userRepository.save(student);
 
-        // enroll student
-        Section section = sectionRepository.findById(1).orElseThrow();
+        // enroll student, but add grade for transcript checking
+        List<Section> sections = sectionRepository.findByLikeCourseIdAndYearAndSemester("cst489", 2026, "Fall");
+        assertFalse(sections.isEmpty(), "Expected at least one section for cst489, 2026 Fall");
+        Section section = sections.get(0);
         Enrollment enrollment = new Enrollment();
         enrollment.setSection(section);
         enrollment.setStudent(student);
