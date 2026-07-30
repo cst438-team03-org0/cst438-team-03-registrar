@@ -21,7 +21,7 @@ insert into course values
 ('cst334', 'Operating Systems', 4),
 ('cst363', 'Introduction to Database', 4),
 ('cst489', 'Software Engineering', 4),
-('cst499', 'Capstone', 4);
+('cst499', 'Capstone', 4),
 ('cst599', 'Selected Topics in Computer Science', 4);
 
 insert into section (section_no, course_id, section_id, term_id, building, room, times, instructor_email) values
