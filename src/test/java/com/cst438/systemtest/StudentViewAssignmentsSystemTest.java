@@ -88,7 +88,7 @@ public class StudentViewAssignmentsSystemTest {
     // click save
     driver.findElement(By.id("saveButton")).click();
 
-    // wait for the new assignment to actually appear in the table
+    // wait for the new assignment appear in the table
     WebElement newAssignmentCell = wait.until(ExpectedConditions.visibilityOfElementLocated(
         By.xpath("//td[text()='" + newTitle + "']")));
     assertTrue(newAssignmentCell.isDisplayed(), "expected new assignment to appear in the table");
@@ -103,7 +103,7 @@ public class StudentViewAssignmentsSystemTest {
     // navigate to the assignments page
     driver.findElement(By.id("viewAssignmentsLink")).click();
 
-    // enter year and semester (this page DOES use SelectTerm, so these ids are real)
+    // enter year and semester
     driver.findElement(By.id("year")).sendKeys("2025");
     driver.findElement(By.id("semester")).sendKeys("Fall");
     driver.findElement(By.id("selectTermButton")).click();
