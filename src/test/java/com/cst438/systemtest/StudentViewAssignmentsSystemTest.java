@@ -66,7 +66,7 @@ public class StudentViewAssignmentsSystemTest {
     // login as ted
     login(INSTRUCTOR_EMAIL, INSTRUCTOR_PASSWORD, "homeLink");
 
-    // enter year and semester (no ids on this page, use placeholder/tag/text)
+    // enter year and semester
     driver.findElement(By.cssSelector("input[placeholder='Year']")).sendKeys("2025");
     new Select(driver.findElement(By.tagName("select"))).selectByVisibleText("Fall");
     driver.findElement(By.xpath("//button[text()='Fetch Sections']")).click();
@@ -97,22 +97,20 @@ public class StudentViewAssignmentsSystemTest {
     driver.findElement(By.id("logoutLink")).click();
     wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("email")));
 
-    // login as samb (StudentLayout has no homeLink id, but viewAssignmentsLink already exists)
+    // login as samb
     login(STUDENT_EMAIL, STUDENT_PASSWORD, "viewAssignmentsLink");
 
-    // navigate to the assignments page (this click was missing before)
+    // navigate to the assignments page
     driver.findElement(By.id("viewAssignmentsLink")).click();
 
     // enter year and semester (this page DOES use SelectTerm, so these ids are real)
     driver.findElement(By.id("year")).sendKeys("2025");
     driver.findElement(By.id("semester")).sendKeys("Fall");
     driver.findElement(By.id("selectTermButton")).click();
-
-    // wait for and get the row containing the new assignment
     WebElement row = wait.until(ExpectedConditions.visibilityOfElementLocated(
         By.xpath("//tr[td[text()='" + newTitle + "']]")));
 
-    // from that row, get the score cell (4th column)
+
     WebElement scoreCell = row.findElement(By.xpath("./td[4]"));
     assertTrue(scoreCell.getText().isEmpty(), "expected score to be blank for the new assignment");
   }
