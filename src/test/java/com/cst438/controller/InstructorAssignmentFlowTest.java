@@ -130,7 +130,7 @@ public class InstructorAssignmentFlowTest {
         gradeButton = assignmentRow.findElement(By.xpath(".//button[contains(text(),'Grade')]"));
         gradeButton.click();
 
-       // wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("gradeDialog")));
+  
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("scoreInput-0")));
 
         assertEquals("60", getScoreInputValue("0"), "Score for student 0 should be 60");
