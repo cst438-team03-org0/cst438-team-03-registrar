@@ -19,9 +19,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class StudentEnrollSystemTest {
 
-    // update this path to match your local chromedriver install
-    static final String CHROME_DRIVER_FILE_LOCATION = "C:/chromedriver-win64/chromedriver-win64/chromedriver.exe";
-
     static final String URL = "http://localhost:5173";
 
     static final int DELAY = 2000;
@@ -42,7 +39,6 @@ public class StudentEnrollSystemTest {
     @BeforeEach
     public void setUpDriver() {
         // set properties required by Chrome Driver
-        System.setProperty("webdriver.chrome.driver", CHROME_DRIVER_FILE_LOCATION);
         ChromeOptions ops = new ChromeOptions();
         ops.addArguments("--remote-allow-origins=*");
 
