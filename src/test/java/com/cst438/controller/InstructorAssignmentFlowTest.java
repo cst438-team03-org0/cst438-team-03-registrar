@@ -1,3 +1,9 @@
+// Author: Flavio Cervantes
+// Date: 08-03-2026
+// Purpose : This test simulates the instructor's workflow of adding an assignment, grading students, and verifying the grades.
+// it uses Selenium WebDriver to interact with the web application and validate the expected behavior.
+// As long as back end is running and the frontend is running, this test should pass assuming the data in the database is correct and the application is functioning as expected.
+
 package com.cst438.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -73,7 +79,7 @@ public class InstructorAssignmentFlowTest {
 
         driver.findElement(By.id("fetchSectionsButton")).click();
 
-        // Find row for CST599 and click Assignments  // DEBUG
+        // Find row for CST599 and click Assignments  
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.tagName("tr"), 1));
         WebElement cst599Row = findRowByCellText("cst599");
         assertTrue(cst599Row != null, "CST599 row should be present");
