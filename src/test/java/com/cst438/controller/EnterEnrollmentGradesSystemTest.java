@@ -58,15 +58,8 @@ public class EnterEnrollmentGradesSystemTest {
         wait.until(ExpectedConditions.visibilityOfElementLocated(
             By.id("homeLink")));
 
-        WebElement yearInput = wait.until(
-            ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("input[placeholder='Year']")));
-        yearInput.sendKeys("2025");
-
-        Select semester = new Select(
-            driver.findElement(By.tagName("select")));
-        semester.selectByVisibleText("Fall");
-
+        driver.findElement(By.cssSelector("input[placeholder='Year']")).sendKeys("2025");
+        new Select(driver.findElement(By.tagName("select"))).selectByVisibleText("Fall");
         driver.findElement(
             By.xpath("//button[text()='Fetch Sections']")).click();
 
