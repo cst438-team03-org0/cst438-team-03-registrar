@@ -58,7 +58,7 @@ public class InstructorAssignmentFlowTest {
     @Test
     public void testInstructorAssignmentFlow() throws Exception {
         String randomTitle = "Test Assignment " + UUID.randomUUID().toString().substring(0, 8);
-        String dueDate = "2025-10-15"; // yyyy-MM-dd format 
+        String dueDate = "10/15/2025";; // yyyy-MM-dd format 
 
         //  Log in as instructor
         driver.get(FRONTEND_URL);
@@ -95,14 +95,10 @@ public class InstructorAssignmentFlowTest {
         titleInput.sendKeys(randomTitle);
 
         // This is  to set the value of the date input using JavaScript
-        WebElement dueDateInput = wait.until(ExpectedConditions.elementToBeClickable(By.id("dueDateInput")));
-        ((JavascriptExecutor) driver).executeScript(
-            "var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
-            "nativeSetter.call(arguments[0], arguments[1]);" +
-            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
-            "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-            dueDateInput, dueDate);
 
+        WebElement dueDateInput = driver.findElement(By.id("dueDateInput"));
+        dueDateInput.clear();
+        dueDateInput.sendKeys(dueDate);
         driver.findElement(By.id("saveButton")).click();
 
         // Wait until modal disappears
