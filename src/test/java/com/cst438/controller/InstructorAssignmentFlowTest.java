@@ -17,6 +17,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -40,9 +41,8 @@ public class InstructorAssignmentFlowTest {
     @BeforeEach
     public void setUp() {
         // --- 2. SELENIUM SETUP ---
-        System.setProperty("webdriver.chrome.driver", "C:\\tmp\\chromedriver-win64\\chromedriver.exe");
         ChromeOptions options = new ChromeOptions();
-         options.addArguments("--headless");
+      //   options.addArguments("--headless");
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
@@ -58,7 +58,7 @@ public class InstructorAssignmentFlowTest {
     @Test
     public void testInstructorAssignmentFlow() throws Exception {
         String randomTitle = "Test Assignment " + UUID.randomUUID().toString().substring(0, 8);
-        String dueDate = "10/15/2025"; // Matches Fall 2025 term window
+        String dueDate = "2025-10-15"; // yyyy-MM-dd format 
 
         //  Log in as instructor
         driver.get(FRONTEND_URL);
@@ -94,9 +94,14 @@ public class InstructorAssignmentFlowTest {
         titleInput.clear();
         titleInput.sendKeys(randomTitle);
 
-        WebElement dueDateInput = driver.findElement(By.id("dueDateInput"));
-        dueDateInput.clear();
-        dueDateInput.sendKeys(dueDate);
+        // This is  to set the value of the date input using JavaScript
+        WebElement dueDateInput = wait.until(ExpectedConditions.elementToBeClickable(By.id("dueDateInput")));
+        ((JavascriptExecutor) driver).executeScript(
+            "var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
+            "nativeSetter.call(arguments[0], arguments[1]);" +
+            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+            "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+            dueDateInput, dueDate);
 
         driver.findElement(By.id("saveButton")).click();
 
@@ -112,24 +117,20 @@ public class InstructorAssignmentFlowTest {
         WebElement gradeButton = assignmentRow.findElement(By.xpath(".//button[contains(text(),'Grade')]"));
         gradeButton.click();
 
-        // --- PAUSE ---
-        try { Thread.sleep(5000); } catch (InterruptedException e) { e.printStackTrace(); }
-        // -------------------
-
-   
         // Enter scores 60, 88, 98 for the 3 enrolled students
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("scoreInput-0")));
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("scoreInput-0")));
         setScoreInput("0", "60");
         setScoreInput("1", "88");
         setScoreInput("2", "98");
 
-        driver.findElement(By.id("saveGradesButton")).click();
-        // Wait for save to complete before closing
-        wait.until(ExpectedConditions.elementToBeClickable(By.id("saveGradesButton")));
-        driver.findElement(By.id("closeGradesButton")).click();
+        // Save grades
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("saveGradesButton"))).click();
+
+        // Close the grading dialog
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("closeGradesButton"))).click();
 
         // Wait until grading dialog closes
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("gradeDialog")));
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("closeGradesButton")));
 
         // Re-open grading dialog and verify scores
         assignmentRow = findRowByCellText(randomTitle);
@@ -144,7 +145,7 @@ public class InstructorAssignmentFlowTest {
         assertEquals("98", getScoreInputValue("2"), "Score for student 2 should be 98");
 
         // Lastly close dialog
-        driver.findElement(By.id("closeGradesButton")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("closeGradesButton"))).click();
     }
 
     private WebElement findRowByCellText(String text) {
@@ -158,9 +159,8 @@ public class InstructorAssignmentFlowTest {
     }
 
     private void setScoreInput(String cellId, String value) {
-        WebElement scoreInput = driver.findElement(By.id("scoreInput-" + cellId));
-        scoreInput.click();
-        scoreInput.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        WebElement scoreInput = wait.until(ExpectedConditions.elementToBeClickable(By.id("scoreInput-" + cellId)));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].value = '';", scoreInput);
         scoreInput.sendKeys(value);
     }
 
