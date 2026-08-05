@@ -1,4 +1,4 @@
-// Author: Flavio Cervantes
+// Author: Flavio A. Cervantes 
 // Date: 08-03-2026
 // Purpose : This test simulates the instructor's workflow of adding an assignment, grading students, and verifying the grades.
 // it uses Selenium WebDriver to interact with the web application and validate the expected behavior.
